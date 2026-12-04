@@ -1,0 +1,89 @@
+/*
+ * gtk-nautilus.css - Ajustes do Nautilus (Arquivos) para o Windows Clássico.
+ *
+ * O Nautilus traz CSS próprio (cantos de 9 e 12 px, barra de caminho em pílula, fundo
+ * translúcido). Aqui tudo volta ao visual clássico: cantos retos, campo rebaixado branco
+ * na barra de caminho e botões planos que ganham relevo ao passar o mouse.
+ * Importado antes do xp.css.
+ */
+
+/* Áreas de arquivos: fundo branco (Window) e cantos retos */
+.nautilus-grid-view gridview,
+.nautilus-list-view columnview,
+.nautilus-list-view columnview > listview,
+.nautilus-network-view listview {
+  background-color: @view_bg_color;
+  color: @view_fg_color; }
+.nautilus-grid-view gridview > child,
+.nautilus-grid-view .nautilus-view-cell,
+.nautilus-list-view columnview > listview > row,
+.nautilus-network-view listview > row {
+  border-radius: 0; }
+.nautilus-list-view columnview > listview,
+.nautilus-network-view listview {
+  border-spacing: 0; }
+
+/* Barra de caminho: campo rebaixado branco, como a barra de endereços do Explorer */
+.nautilus-pathbar {
+  min-height: 16px;
+  margin: 0;
+  padding: 0;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 0;
+  border-top-color: @border_shade;
+  border-left-color: @border_shade;
+  border-right-color: @border_bright;
+  border-bottom-color: @border_bright;
+  box-shadow: inset 1px 1px @border_dark, inset -1px -1px @border_light;
+  background-color: @bg_bright;
+  background-image: none;
+  color: @text_color; }
+  .nautilus-pathbar > scrolledwindow undershoot.left,
+  .nautilus-pathbar > scrolledwindow undershoot.right {
+    background-image: none;
+    border-radius: 0; }
+
+/* Botões do caminho: planos; só ganham relevo com o mouse */
+.nautilus-path-button {
+  min-width: 8px;
+  min-height: 0;
+  margin: 1px;
+  padding: 0 4px;
+  border-radius: 0;
+  color: @text_color; }
+  .nautilus-path-button label,
+  .nautilus-path-button image {
+    color: @text_color;
+    opacity: 1; }
+  .nautilus-path-button:not(:hover),
+  .nautilus-path-button.current-dir {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: none; }
+  .nautilus-path-button.current-dir label {
+    font-weight: bold; }
+
+/* Barra de pesquisa */
+.nautilus-query-editor > menubutton > button {
+  min-width: 16px;
+  min-height: 16px;
+  margin: 2px 0; }
+
+/* Barra de status flutuante: retangular com borda fina, como uma dica */
+.floating-bar {
+  padding: 3px;
+  border: 1px solid @border_dark;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: @tooltip_bg_color;
+  color: @tooltip_fg_color; }
+.floating-bar:backdrop {
+  background-color: @tooltip_bg_color; }
+
+/* Barras de espaço em disco */
+.disk-space-free {
+  color: @bg_color; }
+.disk-space-used {
+  color: @selected_bg_color; }
